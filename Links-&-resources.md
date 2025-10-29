@@ -1,1 +1,1 @@
-- DockerHub: https://hub.docker.com/repository/docker/dorinbb/tems/general
+- DockerHub: https://hub.docker.com/r/dorinbb/tems
