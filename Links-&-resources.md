@@ -1,1 +1,2 @@
 - DockerHub: https://hub.docker.com/r/dorinbb/tems
+- Architecture and system design: https://github.com/BabaDorin/TEMS/wiki/Architecture-&-System-Design
