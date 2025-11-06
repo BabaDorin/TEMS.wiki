@@ -35,7 +35,6 @@ So that I can categorize equipment and define which properties are relevant for 
 
 Collection: `equipment_properties`
 ```
-```
 {
       "property_id": "ObjectId",
       "name": "CPU",
