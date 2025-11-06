@@ -11,7 +11,7 @@ PropertyEquipmentTypeAssociation
     ↓ (links to)
 Property (CPU, RAM)
     ↓ (used in)
-EquipmentDefinition (MacBook M4 24GB)
+EquipmentDefinition (MacBook Pro M4)
     ↓ (has values in)
 EquipmentSpecifications (CPU="M4", RAM="24GB")
     ↓ (referenced by)
