@@ -33,6 +33,39 @@ As a system administrator
 I want to define equipment types with associated properties in MongoDB
 So that I can categorize equipment and define which properties are relevant for each type.
 
+Collection: `equipment_properties`
+```
+```
+{
+      "property_id": "ObjectId",
+      "name": "CPU",
+      "description": "Central Processing Unit",
+      "data_type": "string",
+      "required": true,
+      "validation": {
+        "type": "string",
+        "max_length": 100,
+        "pattern": "^[A-Za-z0-9 .-]+$"
+      },
+      "display_order": 1
+    },
+    {
+      "property_id": "ObjectId",
+      "name": "RAM",
+      "description": "Memory capacity",
+      "data_type": "number",
+      "required": true,
+      "validation": {
+        "type": "number",
+        "min": 1,
+        "max": 1024,
+        "unit": "GB"
+      },
+      "display_order": 2
+}
+```
+
+Collection: `equipment_types`
 ```
 {
   "_id": "ObjectId",
