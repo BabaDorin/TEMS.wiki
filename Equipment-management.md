@@ -25,7 +25,6 @@ Equipment (Mouse, Keyboard)
 2. Maintain Definition Catalog: Keep definitions as separate documents for reusability
 3. Reference Original Definition: Track which definition was used + modification flag
 4. Flexible Property Storage: Use dynamic document fields for properties
-5. Denormalize for Query Performance: Pre-compute common query paths (Optional but good to have)
 
 ### Work item: Migrate Equipment Management from SQL to MongoDB
 
