@@ -18,7 +18,10 @@ EquipmentSpecifications (CPU="M4", RAM="24GB")
 Equipment (SerialNumber: ABC123, TEMSID: META001) → references EquipmentDefinition
     ↓ (can have children)
 Equipment (Mouse, Keyboard)
-```
+````
+
+<img width="968" height="594" alt="image" src="https://github.com/user-attachments/assets/6c56ce9c-a401-4633-aca1-8fb4e73bfa4d" />
+
 
 ## MongoDb data design strategy
 1. Embed Definition Data: Copy definition into equipment document for read performance
