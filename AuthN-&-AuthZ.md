@@ -8,5 +8,11 @@ Clients will have their own identity providers, therefore - it should be possibl
 During development and first phase of MVP, TEMS frontend will have a register component that will be used to create users, but later on - user creation will be moved outside of TEMS' scope as this isn't something TEMS should be responsible for, given that it will integrate with clients identity providers.
 
 # Authorization
-Authorization layer is represented by a Keycloak instance which could integrate with any IDP. Frontend knows only about Keycloak. Keycloak know about IDP. Down below is the data flow diagram:
+Authorization layer is represented by a Keycloak instance which could integrate with any IDP. Frontend knows only about Keycloak. Keycloak know about IDP.
+
+Authorization type: Claims based (most probably) instead of role based. However, it is not excluded that we'll use both.
+
+# SSO diagram
+<img width="1500" height="600" alt="Untitled diagram-2025-11-22-163855" src="https://github.com/user-attachments/assets/e904aaa9-3841-4442-bd24-2a451803f879" />
+
 
