@@ -19,4 +19,34 @@ Key ideas:
 ### More on ticket categories
 Each client will have the freedom to determine fields required for each ticket type, their states and so on.
 Idea for first iteration: Have pre-defined steps with logic already coded, but let the user select which states he wants to keep and which ones to exclude (The client will see an ordered chain of steps and only select those that apply).
+
+# Implementation
+
+Ticket document:
+```
+- Ticket ID : guid
+- Tenant ID : guid
+- Ticket Human Readable ID : string, e.g.: INC-001
+- Type : TicketType
+```
+
+Ticket type document
+```
+- Type ID : guid
+- Tenant ID : guid
+- Name : string, e.g.: Incident
+- Description : string
+- States : ordered list of Ticket State
+- Attributes: ordered list (by priority) of Ticket Property
+```
+
+Ticket state document
+```
+TBD
+```
+
+Ticket Property document
+```
+TBD
+```
  
