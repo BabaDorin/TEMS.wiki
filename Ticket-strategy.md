@@ -22,31 +22,82 @@ Idea for first iteration: Have pre-defined steps with logic already coded, but l
 
 # Implementation
 
-Ticket document:
-```
-- Ticket ID : guid
-- Tenant ID : guid
-- Ticket Human Readable ID : string, e.g.: INC-001
-- Type : TicketType
-```
-
 Ticket type document
 ```
-- Type ID : guid
-- Tenant ID : guid
-- Name : string, e.g.: Incident
-- Description : string
-- States : ordered list of Ticket State
-- Attributes: ordered list (by priority) of Ticket Property
+{
+  "_id": "guid",
+  "tenant_id": "guid",
+  "name": "string", // e.g. "Security Incident"
+  "description": "string",
+  "itil_category": "enum", // INCIDENT, PROBLEM, CHANGE, REQUEST
+  "workflow_config": {
+    "states": [
+      {
+        "id": "string", // "analyzing"
+        "label": "Analyzing",
+        "type": "enum", // OPEN, WIP, PENDING, RESOLVED, CLOSED
+        "allowed_transitions": ["remediated", "false_positive"],
+        "automation_hook": "guid_agent_flow" // Optional: ID of AI Agent flow to trigger on entry
+      }
+    ],
+    "initial_state_id": "string"
+  },
+  "attribute_definitions": [
+    {
+      "key": "string", // "affected_asset_id"
+      "label": "string", // "Affected Asset"
+      "data_type": "enum", // STRING, NUMBER, BOOL, DATE, USER, ASSET_REF
+      "is_required": "boolean",
+      "ai_extraction_hint": "string", // Prompt context: "Extract the server name or IP mentioned"
+      "validation_rule": "regex_string" // Optional
+    }
+  ]
+}
 ```
 
-Ticket state document
+Ticket instance document:
 ```
-TBD
+{
+  "_id": "guid",
+  "tenant_id": "guid",
+  "ticket_type_id": "guid", // Reference to Ticket Type
+  "human_readable_id": "string", // INC-1024
+  "summary": "string", // Calculated by AI or User input
+  "current_state_id": "string",
+  "priority": "enum", // LOW, MEDIUM, HIGH, CRITICAL (ITIL standard)
+  "reporter": {
+    "user_id": "guid",
+    "channel_source": "enum", // TEAMS, SLACK, WEB
+    "channel_thread_id": "string" // For bi-directional sync
+  },
+  "assignee_id": "guid", // Nullable
+  // Dynamic fields stored in key-value pairs for indexing efficiency
+  "attributes": {
+    "affected_asset_id": "srv-01",
+    "severity_score": 5
+  },
+  "audit_metadata": {
+    "created_at": "ISODate",
+    "updated_at": "ISODate",
+    "resolved_at": "ISODate"
+  }
+}
 ```
 
-Ticket Property document
+Ticket conversation document
 ```
-TBD
+{
+  "_id": "guid",
+  "ticket_id": "guid",
+  "messages": [
+    {
+      "sender_type": "enum", // USER, AGENT, AI_SYSTEM
+      "sender_id": "guid",
+      "timestamp": "ISODate",
+      "content": "string", // "My laptop is smoking."
+      "channel_message_id": "string", // External ID for Teams/Slack sync
+      "is_internal_note": "boolean"
+    }
+  ]
+}
 ```
- 
