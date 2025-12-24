@@ -74,6 +74,19 @@ Method | How it works | Best For...
 Agentless (Standard) | Uses a "MID Server" on your network to remotely log into devices via WMI (Windows) or SSH (Linux). | Servers and stationary network gear.
 Agent-Based (ACC) | A tiny piece of software (Agent Client Collector) is installed on the device itself. | Laptops and Remote Workers. This is perfect for your technicians because the agent can be part of their "standard image" installation.
 
+4. The Technician's Ideal Workflow
+Under this automated model, your technician's job is simplified to:
+
+Unbox & Tag: Affix the physical barcode.
+
+Scan: Use the ServiceNow Mobile App to scan the barcode and the serial number (this creates the initial record in seconds).
+
+Image: Install the OS image which includes the ACC Agent.
+
+Deploy: Hand it to the user.
+
+Everything else—the CPU type, the exact RAM, the MAC address, and even the software installed—is populated by the system the moment the laptop connects to the internet.
+
 </details>
 
 Status Update: The asset status in the system changes from "Ordered" to "In Use."
