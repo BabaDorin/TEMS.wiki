@@ -4,7 +4,7 @@ Tems Agent Client Collector (Tems ACC) is a suite of two client (also referred t
 - A desktop application with user-friendly UI for interracting with ACC, Remote Desktop or TEMS system.
 
 ## High Level Diagram
-
+To be added
 
 ## Data flow
 <details>
@@ -23,11 +23,12 @@ Security Events | POST /managed-assets/{id}/security | Immediate | Security aler
 
 
 ### Inbound (TEMS → ACC via Polling)
-Sync Type | Endpoint | Frequency | Description
+Sync Type | Method | Latency | Description
 -- | -- | -- | --
-Notifications | GET /managed-assets/{id}/inbox | Every 30 seconds | Retrieves pending warnings, recommendations, and session requests.
-Remote Session Requests | Included in /inbox | Every 30 seconds | If pending, user sees consent dialog. Upon approval, WebRTC signaling begins.
-Configuration | GET /managed-assets/{id}/config | On startup + on change | Fetches agent configuration when server version changes.
+Notifications | SSE push | Instant | Warnings and recommendations.
+Configuration | SSE push | Instant | Pushed when configuration changes.
+Remote Session Requests | SSE push | Instant | User sees consent dialog immediately.
+Critical Alerts | SSE push | Instant | Urgent security warnings.
 
 
 
