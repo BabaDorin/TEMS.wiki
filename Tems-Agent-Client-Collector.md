@@ -27,30 +27,41 @@ View mermaid
 </details>
 
 ## Components & technology stack
-### ACC Background Service
-A cross-platform . NET Worker Service that runs with elevated privileges. Collects system data (properties, metrics, security events) and sends it to TEMS API via HTTPS. Maintains an SSE connection to receive real-time updates from TEMS. Communicates with ACC UI via IPC.
+<details>
+<summary>ACC Background Service</summary>
 
-Purpose | Tool
--- | --
-Framework | .NET 8 Worker Service
-Scheduling | Quartz.NET
-HTTP Client | HttpClient (built-in)
-Local Storage | SQLite
-IPC | Named Pipes (Windows) / Unix Sockets (macOS, Linux)
+A cross-platform . NET Worker Service that runs with elevated privileges.  Collects system data (properties, metrics, security events) and sends it to TEMS API via HTTPS. Maintains an SSE connection to receive real-time updates from TEMS. Communicates with ACC UI via IPC.
 
-### ACC UI
-A cross-platform desktop application that runs in the system tray. Displays notifications, warnings, and recommendations to the user. Shows remote session consent dialogs. Receives data from ACC Background Service via IPC.
+| Purpose | Tool |
+|---------|------|
+| Framework | .NET 8 Worker Service |
+| Scheduling | Quartz.NET |
+| HTTP Client | HttpClient (built-in) |
+| Local Storage | SQLite |
+| IPC | Named Pipes (Windows) / Unix Sockets (macOS, Linux) |
 
-Purpose | Tool
--- | --
-Framework | Avalonia UI
-Pattern | MVVM (CommunityToolkit.Mvvm)
-System Tray | Avalonia. Desktop (built-in)
-IPC | Named Pipes (Windows) / Unix Sockets (macOS, Linux)
+</details>
 
-### TEMS API
+<details>
+<summary>ACC UI</summary>
 
-The cloud backend that receives and stores data from all managed devices. Hosts the SSE server to push real-time events to devices. Provides endpoints for properties, metrics, security events, and session management. Feeds data to AI engine for analysis.
+A cross-platform desktop application that runs in the system tray.  Displays notifications, warnings, and recommendations to the user. Shows remote session consent dialogs. Receives data from ACC Background Service via IPC. 
+
+| Purpose | Tool |
+|---------|------|
+| Framework | Avalonia UI |
+| Pattern | MVVM (CommunityToolkit. Mvvm) |
+| System Tray | Avalonia. Desktop (built-in) |
+| IPC | Named Pipes (Windows) / Unix Sockets (macOS, Linux) |
+
+</details>
+
+<details>
+<summary>TEMS API</summary>
+
+The cloud backend that receives and stores data from all managed devices. Hosts the SSE server to push real-time events to devices. Provides endpoints for properties, metrics, security events, and session management. Feeds data to AI engine for analysis. 
+
+</details>
 
 ## ACC Features & Data flow
 
