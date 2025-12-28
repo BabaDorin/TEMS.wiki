@@ -5,26 +5,6 @@ Tems Agent Client Collector (Tems ACC) is a suite of two client (also referred t
 
 ## High Level Diagram
 <img width="500" height="300" alt="mermaid-drawing" src="https://github.com/user-attachments/assets/a2188c24-4e73-4443-aeb6-3692375aba48" />
-<details>
-<summary>
-View mermaid
-</summary>
-    flowchart TB
-    
-    subgraph Device ["Device (Windows/macOS/Linux)"]
-        UI["ACC UI<br/>(Tray App)"]
-        Service["ACC Background Service<br/>(Worker Service)"]
-        
-        Service <-->|"IPC"| UI
-    end
-    
-    subgraph Cloud ["TEMS Cloud"]
-        API["TEMS API"]
-    end
-    
-    Service -->|"HTTPS<br/>(Properties, Metrics, Security)"| API
-    API -->|"SSE<br/>(Notifications, Config, Sessions, Alerts)"| Service
-</details>
 
 ## Components & technology stack
 <details>
