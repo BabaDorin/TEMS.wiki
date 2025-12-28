@@ -194,6 +194,54 @@ pending_os_updates | low | update_count, critical_count
 
 </details>
 
+<details>
+<summary>DRAFT: Notifications</summary>
+
+**Description**
+
+ACC Worker Service maintains a persistent SSE (Server-Sent Events) connection to TEMS API. When TEMS sends a notification, the worker receives it and forwards to ACC UI via IPC for display to the user.
+
+**Notification types:**
+
+Informational messages from IT support
+Warnings (e.g., "Your antivirus is outdated")
+Recommendations (e.g., "Restart to apply updates")
+Announcements (e.g., "Scheduled maintenance tonight")
+
+SSE Endpoint
+
+GET /managed-assets/{id}/events
+
+Event Stream
+
+```
+event:  notification
+data: {"id": "n-123", "type":  "warning", "title": "Antivirus Outdated", "message": "Your antivirus definitions are 7 days old.  Please update.", "created_at": "2025-12-28T14:32:15Z"}
+
+event: notification
+data: {"id": "n-124", "type": "info", "title":  "Scheduled Maintenance", "message": "System maintenance tonight at 10 PM. Save your work.", "created_at": "2025-12-28T15:00:00Z"}
+```
+
+type | Icon | Behavior
+-- | -- | --
+info | ℹ️ | Standard popup, auto-dismiss after 10s
+warning | ⚠️ | Persistent popup, requires dismiss
+error | ❌ | Persistent popup, requires dismiss
+success | ✅ | Standard popup, auto-dismiss after 5s
+
+**Sequence diagram**
+
+<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/6342f9c1-a861-41aa-adca-dc9d9d86591e" />
+
+**Acceptance Criteria**
+1. Worker maintains persistent SSE connection to TEMS API
+2. Worker receives notification events from SSE stream
+3. Worker forwards notification to ACC UI via IPC
+4. ACC UI displays notification to user (system tray popup)
+5. On SSE disconnect, worker reconnects automatically
+
+</details>
+
 ## Communication (to be deleted)
 ### Outbound (ACC → TEMS)
 Sync Type | Endpoint | Frequency | Description
@@ -201,7 +249,6 @@ Sync Type | Endpoint | Frequency | Description
 System Properties | POST /managed-assets/{id}/properties | On startup | Hardware specs, OS version, installed software, network configuration.
 Metrics Batch | POST /managed-assets/{id}/metrics | Every 1 hour | Aggregated CPU, RAM, disk, and network metrics.
 Security Events | POST /managed-assets/{id}/security | Immediate | Security alerts and AV status changes. Queued locally if offline.
-
 
 ### Inbound (TEMS → ACC via Polling)
 Sync Type | Method | Latency | Description
