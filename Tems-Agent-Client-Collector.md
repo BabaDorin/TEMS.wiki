@@ -67,7 +67,7 @@ The cloud backend that receives and stores data from all managed devices. Hosts 
 
 <details>
 <summary>
-System properties sync 
+Collect system properties & ping on startup
 </summary>
 
 **Description:**
