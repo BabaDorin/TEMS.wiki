@@ -248,6 +248,9 @@ success | ✅ | Standard popup, auto-dismiss after 5s
 <summary>
 Remote desktop I Core Logic
 </summary>
+
+User story: 
+
 **Description**
 
 IT Support technician initiates a remote session from TEMS Web Portal. ACC displays a consent dialog to the user. If accepted, the technician can view and control the user's desktop in real-time.
