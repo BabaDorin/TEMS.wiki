@@ -369,22 +369,3 @@ ACC collects system logs from the device and sends them to TEMS API on demand. W
 </details>
 
 
-## Communication (to be deleted)
-### Outbound (ACC → TEMS)
-Sync Type | Endpoint | Frequency | Description
--- | -- | -- | --
-System Properties | POST /managed-assets/{id}/properties | On startup | Hardware specs, OS version, installed software, network configuration.
-Metrics Batch | POST /managed-assets/{id}/metrics | Every 1 hour | Aggregated CPU, RAM, disk, and network metrics.
-Security Events | POST /managed-assets/{id}/security | Immediate | Security alerts and AV status changes. Queued locally if offline.
-
-### Inbound (TEMS → ACC via Polling)
-Sync Type | Method | Latency | Description
--- | -- | -- | --
-Notifications | SSE push | Instant | Warnings and recommendations.
-Configuration | SSE push | Instant | Pushed when configuration changes.
-Remote Session Requests | SSE push | Instant | User sees consent dialog immediately.
-Critical Alerts | SSE push | Instant | Urgent security warnings.
-
-
-
-
