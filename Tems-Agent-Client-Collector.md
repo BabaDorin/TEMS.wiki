@@ -50,6 +50,8 @@ The cloud backend that receives and stores data from all managed devices. Hosts 
 Collect system properties & ping on startup
 </summary>
 
+User story: https://github.com/BabaDorin/TEMS/issues/37
+
 **Description:**
 
 ACC Worker Service collects device properties on every computer startup and sends them to TEMS API.
