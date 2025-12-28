@@ -26,11 +26,10 @@ View mermaid
     API -->|"SSE<br/>(Notifications, Config, Sessions, Alerts)"| Service
 </details>
 
-## Components
+## Components & technology stack
 ### ACC Background Service
 A cross-platform . NET Worker Service that runs with elevated privileges. Collects system data (properties, metrics, security events) and sends it to TEMS API via HTTPS. Maintains an SSE connection to receive real-time updates from TEMS. Communicates with ACC UI via IPC.
 
-Technology stack:
 Purpose | Tool
 -- | --
 Framework | .NET 8 Worker Service
@@ -42,7 +41,6 @@ IPC | Named Pipes (Windows) / Unix Sockets (macOS, Linux)
 ### ACC UI
 A cross-platform desktop application that runs in the system tray. Displays notifications, warnings, and recommendations to the user. Shows remote session consent dialogs. Receives data from ACC Background Service via IPC.
 
-Technology stack:
 Purpose | Tool
 -- | --
 Framework | Avalonia UI
