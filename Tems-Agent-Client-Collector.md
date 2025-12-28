@@ -99,25 +99,60 @@ OS (name, version, last boot time, last logged-in user)
 Collect system metrics
 </summary>
 
+Copilot said: ### 2. Metrics Batch Sync **Description** ACC Worker
+2. Metrics Batch Sync
 **Description**
 
-ACC Worker Service collects performance metrics every 10 seconds and sends an aggregated batch to TEMS API every hour.
+ACC Worker Service collects performance metrics every 10 seconds and stores them in memory. Every 30 minutes, the worker sends all raw samples (180 records) as a batch to TEMS API. Raw data is preserved to enable AI analysis of patterns, spikes, and anomalies.
 
 Metrics collected:
 
-Average CPU Load (%)
-Memory Usage (used vs available)
-Disk Free Space (primary partition)
+CPU Load (%)
+Memory Usage (GB used)
+Disk Free Space (GB)
 Network Throughput (bytes sent/received)
-Battery Health (laptops: capacity, cycle count)
+Battery Health (laptops: capacity %, cycle count)
 
-**Sequence diagram:**
+**API Endpoint**
+    POST /managed-assets/{id}/metrics
 
+**Request Body**
+```
+{
+  "batch_start": "2025-12-28T10:00:00Z",
+  "batch_end": "2025-12-28T10:29:50Z",
+  "samples": [
+    {
+      "timestamp": "2025-12-28T10:00:00Z",
+      "cpu_load_percent":  45,
+      "ram_used_gb": 8.1,
+      "disk_free_gb": 120.5,
+      "network_bytes_sent":  3500,
+      "network_bytes_received": 8900,
+      "battery_health_percent": 92,
+      "battery_cycle_count": 245
+    },
+    {
+      "timestamp": "2025-12-28T10:00:10Z",
+      "cpu_load_percent":  47,
+      "ram_used_gb": 8.2,
+      "disk_free_gb": 120.4,
+      "network_bytes_sent":  4100,
+      "network_bytes_received": 9200,
+      "battery_health_percent": 92,
+      "battery_cycle_count": 245
+    }
+  ]
+}
+```
 
-**Acceptance Criteria**
-1. Worker samples metrics every 10 seconds
-2. Worker aggregates samples (avg, min, max) into hourly batch
-3. Worker sends POST to /managed-assets/{id}/metrics every hour
+**Sequence diagram**
+<img width="600" height="455" alt="image" src="https://github.com/user-attachments/assets/e799bf03-15a0-43cb-892c-d08820116de6" />
+
+**Acceptance Criteria:**
+1. Worker samples metrics every 10 seconds and stores in memory
+2. Worker sends all raw samples to API every 30 minutes
+3. On success, worker clears in-memory samples
 4. On failure, worker logs the attempt to a log file
 
 </details>
