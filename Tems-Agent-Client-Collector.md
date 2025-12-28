@@ -69,11 +69,12 @@ The cloud backend that receives and stores data from all managed devices. Hosts 
 <summary>
 System properties sync 
 </summary>
-Sequence diagram:
+
+**Sequence diagram:**
 
 <img width="600" height="350" alt="mermaid-drawing (2)" src="https://github.com/user-attachments/assets/008bd15a-1c82-4f27-adca-8aafb49f43e6" />
 
-Description
+**Description:**
 
 ACC Worker Service collects device properties every 48 hours and sends them to TEMS API. Properties are stored locally in SQLite before sending. If the request fails, the worker retries on the next sync cycle.
 
@@ -86,7 +87,7 @@ Storage (model, size, type)
 GPU (model, VRAM)
 OS (name, version, last boot time, last logged-in user)
 
-Acceptance criteria:
+**Acceptance criteria:**
 1. Worker collects all specified system properties
 2. Worker sends POST to /managed-assets/{id}/properties every 48 hours
 3. On failure, worker logs the attempt to a log file
