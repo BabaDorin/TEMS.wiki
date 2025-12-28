@@ -112,7 +112,8 @@ Network Throughput (bytes sent/received)
 Battery Health (laptops: capacity %, cycle count)
 
 **API Endpoint**
-    POST /managed-assets/{id}/metrics
+
+POST /managed-assets/{id}/metrics
 
 **Request Body**
 ```
@@ -145,6 +146,7 @@ Battery Health (laptops: capacity %, cycle count)
 ```
 
 **Sequence diagram**
+
 <img width="600" height="455" alt="image" src="https://github.com/user-attachments/assets/e799bf03-15a0-43cb-892c-d08820116de6" />
 
 **Acceptance Criteria:**
