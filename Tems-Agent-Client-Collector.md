@@ -249,7 +249,7 @@ success | ✅ | Standard popup, auto-dismiss after 5s
 Remote desktop I Core Logic
 </summary>
 
-User story: 
+User story: https://github.com/BabaDorin/TEMS/issues/38
 
 **Description**
 
