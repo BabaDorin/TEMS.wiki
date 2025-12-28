@@ -4,7 +4,29 @@ Tems Agent Client Collector (Tems ACC) is a suite of two client (also referred t
 - A desktop application with user-friendly UI for interracting with ACC, Remote Desktop or TEMS system.
 
 ## High Level Diagram
-To be added
+<img width="500" height="300" alt="mermaid-drawing" src="https://github.com/user-attachments/assets/a2188c24-4e73-4443-aeb6-3692375aba48" />
+<details>
+<summary>
+View mermaid
+</summary>
+    flowchart TB
+    
+    subgraph Device ["Device (Windows/macOS/Linux)"]
+        UI["ACC UI<br/>(Tray App)"]
+        Service["ACC Background Service<br/>(Worker Service)"]
+        
+        Service <-->|"IPC"| UI
+    end
+    
+    subgraph Cloud ["TEMS Cloud"]
+        API["TEMS API"]
+    end
+    
+    Service -->|"HTTPS<br/>(Properties, Metrics, Security)"| API
+    API -->|"SSE<br/>(Notifications, Config, Sessions, Alerts)"| Service
+</details>
+
+
 
 ## Data flow
 <details>
@@ -12,7 +34,18 @@ To be added
 <img width="1385" height="4181" alt="image" src="https://github.com/user-attachments/assets/eafb2cf3-f9d5-4e66-8d71-40b92f3eafe0" />
 </details>
 
-## Communication: ACC <-> TEMS
+## ACC Features
+
+<details>
+<summary>
+System properties sync 
+</summary>
+
+System properties are collected by the 
+
+</details>
+
+### System Properties Sync
 
 ### Outbound (ACC → TEMS)
 Sync Type | Endpoint | Frequency | Description
