@@ -99,6 +99,64 @@ OS (name, version, last boot time, last logged-in user)
 Collect system metrics
 </summary>
 
+<details>
+<summary>
+Collect security events
+</summary>
+
+**Description**
+
+ACC Worker Service monitors the device for security-related events and sends them to TEMS API immediately when detected. Some events are detected in real-time via OS events, others are checked periodically (every 5 minutes).
+
+**Events monitored:**
+
+Event | Detection Method | Windows | Linux | macOS
+-- | -- | -- | -- | --
+USB device connected | Real-time OS event | WMI Win32_USBHub | udev events | system_profiler SPUSBDataType
+Failed login attempts | Poll OS logs every 5 min | Event Log ID 4625 | /var/log/auth.log | /var/log/system.log
+Firewall status changed | Poll every 5 min | netsh advfirewall show allprofiles | ufw status | pfctl -s info
+Disk encryption status | Poll every 5 min | manage-bde -status (BitLocker) | lsblk + LUKS check | fdesetup status (FileVault)
+Pending OS updates | Poll every 5 min | Windows Update API | apt list --upgradable | softwareupdate -l
+
+**API Endpoint**
+
+POST /managed-assets/{id}/security-events
+
+**Request body**
+`{`
+  `"timestamp": "2025-12-28T14:32:15Z",`
+  `"event_type": "usb_device_connected",`
+  `"severity": "medium",`
+  `"details": {`
+    `"device_name": "SanDisk Ultra USB 3.0",`
+    `"device_id": "VID_0781&PID_5581"`
+  `}`
+`}`
+
+**Event types**
+-- | -- | --
+usb_device_connected | medium | device_name, device_id
+failed_login_attempt | high | username, attempt_count, time_window
+firewall_disabled | high | previous_state, new_state
+disk_encryption_disabled | high | drive, encryption_method
+pending_os_updates | low | update_count, critical_count
+
+**Sequence diagram**
+<img width="600" height="450" alt="image" src="https://github.com/user-attachments/assets/e8d7addd-80b1-4abe-aec8-597b1417581c" />
+
+
+**Acceptance Criteria**
+1. Worker detects USB device connections in real-time
+2. Worker polls OS logs for failed login attempts every 5 minutes
+3. Worker polls firewall status every 5 minutes
+4. Worker polls disk encryption status every 5 minutes
+5. Worker polls pending OS updates every 5 minutes
+6. Worker sends POST to API immediately when event is detected
+7. On failure, worker logs the attempt to a log file
+
+
+</details>
+
 **Description**
 
 ACC Worker Service collects performance metrics every 10 seconds and stores them in memory. Every 30 minutes, the worker sends all raw samples (180 records) as a batch to TEMS API. Raw data is preserved to enable AI analysis of patterns, spikes, and anomalies.
