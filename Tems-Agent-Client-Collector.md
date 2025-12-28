@@ -76,7 +76,7 @@ System properties sync
 
 **Description:**
 
-ACC Worker Service collects device properties every 48 hours and sends them to TEMS API. Properties are stored locally in SQLite before sending. If the request fails, the worker retries on the next sync cycle.
+ACC Worker Service collects device properties on every computer startup and sends them to TEMS API.
 
 Properties collected:
 
@@ -99,7 +99,7 @@ OS (name, version, last boot time, last logged-in user)
 ### Outbound (ACC → TEMS)
 Sync Type | Endpoint | Frequency | Description
 -- | -- | -- | --
-System Properties | POST /managed-assets/{id}/properties | Every 48 hours | Hardware specs, OS version, installed software, network configuration.
+System Properties | POST /managed-assets/{id}/properties | On startup | Hardware specs, OS version, installed software, network configuration.
 Metrics Batch | POST /managed-assets/{id}/metrics | Every 1 hour | Aggregated CPU, RAM, disk, and network metrics.
 Security Events | POST /managed-assets/{id}/security | Immediate | Security alerts and AV status changes. Queued locally if offline.
 
