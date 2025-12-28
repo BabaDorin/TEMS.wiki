@@ -70,10 +70,6 @@ The cloud backend that receives and stores data from all managed devices. Hosts 
 System properties sync 
 </summary>
 
-**Sequence diagram:**
-
-<img width="600" height="350" alt="mermaid-drawing (2)" src="https://github.com/user-attachments/assets/008bd15a-1c82-4f27-adca-8aafb49f43e6" />
-
 **Description:**
 
 ACC Worker Service collects device properties on every computer startup and sends them to TEMS API.
@@ -86,6 +82,10 @@ RAM (total capacity)
 Storage (model, size, type)
 GPU (model, VRAM)
 OS (name, version, last boot time, last logged-in user)
+
+**Sequence diagram:**
+
+<img width="600" height="350" alt="mermaid-drawing (2)" src="https://github.com/user-attachments/assets/008bd15a-1c82-4f27-adca-8aafb49f43e6" />
 
 **Acceptance criteria:**
 1. Worker collects all specified system properties
