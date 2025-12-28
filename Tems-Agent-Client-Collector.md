@@ -99,8 +99,6 @@ OS (name, version, last boot time, last logged-in user)
 Collect system metrics
 </summary>
 
-Copilot said: ### 2. Metrics Batch Sync **Description** ACC Worker
-2. Metrics Batch Sync
 **Description**
 
 ACC Worker Service collects performance metrics every 10 seconds and stores them in memory. Every 30 minutes, the worker sends all raw samples (180 records) as a batch to TEMS API. Raw data is preserved to enable AI analysis of patterns, spikes, and anomalies.
