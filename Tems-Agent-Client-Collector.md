@@ -52,20 +52,33 @@ IPC | Named Pipes (Windows) / Unix Sockets (macOS, Linux)
 
 The cloud backend that receives and stores data from all managed devices. Hosts the SSE server to push real-time events to devices. Provides endpoints for properties, metrics, security events, and session management. Feeds data to AI engine for analysis.
 
-## Data flow
-<details>
-<summary> Click to view diagram </summary>
-<img width="1385" height="4181" alt="image" src="https://github.com/user-attachments/assets/eafb2cf3-f9d5-4e66-8d71-40b92f3eafe0" />
-</details>
-
-## ACC Features
+## ACC Features & Data flow
 
 <details>
 <summary>
 System properties sync 
 </summary>
+Sequence diagram:
 
-System properties are collected by the 
+<img width="600" height="350" alt="mermaid-drawing (2)" src="https://github.com/user-attachments/assets/008bd15a-1c82-4f27-adca-8aafb49f43e6" />
+
+Description
+
+ACC Worker Service collects device properties every 48 hours and sends them to TEMS API. Properties are stored locally in SQLite before sending. If the request fails, the worker retries on the next sync cycle.
+
+Properties collected:
+
+Serial Number, MAC Addresses, UUID, Hostname
+CPU (manufacturer, model, cores, architecture)
+RAM (total capacity)
+Storage (model, size, type)
+GPU (model, VRAM)
+OS (name, version, last boot time, last logged-in user)
+
+Acceptance criteria:
+1. Worker collects all specified system properties
+2. Worker sends POST to /managed-assets/{id}/properties every 48 hours
+3. On failure, worker logs the attempt to a log file
 
 </details>
 
