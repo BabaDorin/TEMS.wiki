@@ -242,6 +242,133 @@ success | ✅ | Standard popup, auto-dismiss after 5s
 
 </details>
 
+<details>
+<summary>
+Remote desktop I Core Logic
+</summary>
+**Description**
+
+IT Support technician initiates a remote session from TEMS Web Portal. ACC displays a consent dialog to the user. If accepted, the technician can view and control the user's desktop in real-time.
+
+**Technology Stack:**
+
+Signaling: TEMS API (extend existing)
+Media Relay: coturn (open-source, BSD 3-Clause)
+ACC WebRTC: SIPSorcery library
+Browser: Native WebRTC API
+
+**Sequence diagram**
+
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/79a90f28-8899-4123-b7fb-86da98b62358" />
+
+
+**Acceptance Criteria**
+
+1. Technician can request remote session from TEMS Web Portal
+2. ACC displays consent dialog with technician name and reason
+3. User can accept or decline (auto-decline after 60 seconds)
+4. On accept, technician sees user's screen in browser
+5. Technician can control mouse and keyboard remotely
+6. Either party can end the session at any time
+</details>
+
+<details>
+<summary>
+Remote Desktop II Security Layer
+</summary>
+**Description**
+
+All remote session requests must be cryptographically verified to ensure only legitimate TEMS technicians can request access. ACC must verify the request origin, technician identity, and prevent replay attacks before showing the consent dialog.
+
+**Security requirements**
+
+Layer | Implementation
+-- | --
+Request Signing | Session request includes JWT signed by TEMS
+Technician Identity | JWT contains verified technician ID, name, email
+Tenant Binding | JWT contains tenant_id - ACC rejects requests for other tenants
+Time-bound | JWT expires in 60 seconds
+Replay Protection | JWT contains unique nonce - ACC rejects reused nonces
+Transport | TLS 1.3 for signaling, DTLS for media
+TURN Auth | Per-session credentials, time-limited
+
+**Session request JWT**
+```
+{
+  "jti": "sess-456",
+  "iat": 1735395135,
+  "exp": 1735395195,
+  "nonce": "a1b2c3d4e5f6",
+  "tenant_id": "tenant-789",
+  "device_id": "device-123",
+  "technician":  {
+    "id":  "tech-001",
+    "name": "John Smith",
+    "email": "john. smith@company.com"
+  },
+  "reason": "Troubleshoot printer issue",
+  "turn":  {
+    "urls": ["turn: turn.tems.example.com:3478"],
+    "username": "1735395135:device-123",
+    "credential": "hmac-generated-credential"
+  }
+}
+```
+
+**Sequence diagram**
+
+<img width="600" height="550" alt="image" src="https://github.com/user-attachments/assets/709f8677-4625-4c63-a706-05ecbd353bbc" />
+
+**Acceptance criteria**
+1. TEMS API signs session request with private key (ES256)
+2. ACC verifies JWT signature using embedded TEMS public key
+3. ACC verifies tenant_id and device_id match
+4. ACC verifies token not expired
+5. ACC rejects already-seen nonces (replay protection)
+6. ACC only shows consent dialog after all verifications pass
+7. TURN credentials are generated per-session and expire after 5 minutes
+8. All connections use TLS 1.3 / DTLS
+
+</details>
+
+<details>
+<summary>DRAFT - Remote commands </summary>
+
+Description
+
+IT Support technician can execute predefined commands on the user's device from TEMS Web Portal without requiring a full remote desktop session. ACC receives the command via SSE and executes it locally.
+
+
+Command | Description
+-- | --
+restart | Restart the device
+shutdown | Shut down the device
+lock_screen | Lock the screen
+flush_dns | Clear DNS cache
+clear_temp | Delete temporary files
+sync_time | Sync system clock with NTP server
+run_diagnostics | Run system diagnostics and return results
+
+</details>
+
+<details>
+<summary>
+DRAFT - Software inventory
+</summary>
+Description
+
+ACC collects a list of installed software on the device and sends it to TEMS API. The inventory is collected on startup and then daily. This enables IT to track software across managed assets.
+</details>
+
+<details>
+<summary>
+DRAFT - export logs
+</summary>
+
+ACC collects system logs from the device and sends them to TEMS API on demand. When requested by a technician, ACC gathers relevant logs and uploads them for troubleshooting.
+</details>
+
+
 ## Communication (to be deleted)
 ### Outbound (ACC → TEMS)
 Sync Type | Endpoint | Frequency | Description
