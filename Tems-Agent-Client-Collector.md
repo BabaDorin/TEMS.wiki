@@ -200,8 +200,8 @@ disk_encryption_disabled | high | drive, encryption_method
 pending_os_updates | low | update_count, critical_count
 
 **Sequence diagram**
-<img width="600" height="450" alt="image" src="https://github.com/user-attachments/assets/e8d7addd-80b1-4abe-aec8-597b1417581c" />
 
+<img width="600" height="450" alt="image" src="https://github.com/user-attachments/assets/e8d7addd-80b1-4abe-aec8-597b1417581c" />
 
 **Acceptance Criteria**
 1. Worker detects USB device connections in real-time
