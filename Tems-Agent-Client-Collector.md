@@ -94,6 +94,34 @@ OS (name, version, last boot time, last logged-in user)
 
 </details>
 
+<details>
+<summary>
+Collect system metrics
+</summary>
+
+**Description**
+
+ACC Worker Service collects performance metrics every 10 seconds and sends an aggregated batch to TEMS API every hour.
+
+Metrics collected:
+
+Average CPU Load (%)
+Memory Usage (used vs available)
+Disk Free Space (primary partition)
+Network Throughput (bytes sent/received)
+Battery Health (laptops: capacity, cycle count)
+
+**Sequence diagram:**
+
+
+**Acceptance Criteria**
+1. Worker samples metrics every 10 seconds
+2. Worker aggregates samples (avg, min, max) into hourly batch
+3. Worker sends POST to /managed-assets/{id}/metrics every hour
+4. On failure, worker logs the attempt to a log file
+
+</details>
+
 ## Communication (to be deleted)
 ### Outbound (ACC → TEMS)
 Sync Type | Endpoint | Frequency | Description
