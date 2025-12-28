@@ -94,8 +94,7 @@ OS (name, version, last boot time, last logged-in user)
 
 </details>
 
-### System Properties Sync
-
+## Communication (to be deleted)
 ### Outbound (ACC → TEMS)
 Sync Type | Endpoint | Frequency | Description
 -- | -- | -- | --
